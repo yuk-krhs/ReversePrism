@@ -15,7 +15,7 @@ namespace ReversePrism.DataModels
     // 018 ExchangeGroupList                        ModelClassListType RepeatedField`1<ExchangeGroupStatus> RepeatedField`1<ExchangeGroupStatus> List<ExchangeGroupStatus> Pointer
     public partial class GetExchangeGroupListReply : DataModel
     {
-        public List<ExchangeGroupStatus>?               ExchangeGroupList                       { get; set; }
+        public List<ExchangeGroupStatus>                ExchangeGroupList                       { get; set; } = [];
 
         public static GetExchangeGroupListReply? FromPointer(IntPtr p0)
         {

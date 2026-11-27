@@ -9,6 +9,7 @@ namespace ReversePrism
     partial class MasterData
     {
         public SortedDictionary<int, MstAccessory>?                        Accessories;
+        public List<MstAccessoryDifferent>?                                AccessoryDifferents;
         public SortedDictionary<int, MstAccessoryResource>?                AccessoryResources;
         public SortedDictionary<int, MstAchievement>?                      Achievements;
         public SortedDictionary<string, MstAdvInfo>?                       AdvInfos;
@@ -25,18 +26,31 @@ namespace ReversePrism
         public List<MstCharacterBirthdayAdv>?                              CharacterBirthdayAdvs;
         public SortedDictionary<int, MstCharacterInfo>?                    CharacterInfos;
         public SortedDictionary<int, MstCostume>?                          Costumes;
+        public List<MstCostumeDifferent>?                                  CostumeDifferents;
         public SortedDictionary<int, MstCostumeResource>?                  CostumeResources;
         public SortedDictionary<int, MstCostumeSet>?                       CostumeSets;
-        public List<MstCostumeShopItemGroup>?                              CostumeShopItemGroups;
+        public SortedDictionary<int, MstCostumeShopItemGroup>?             CostumeShopItemGroups;
+        public SortedDictionary<int, MstCostumeTag>?                       CostumeTags;
+        public SortedDictionary<int, MstCostumeTagCategory>?               CostumeTagCategories;
+        public SortedDictionary<int, MstDioramaBackground>?                DioramaBackgrounds;
+        public SortedDictionary<int, MstDioramaBackgroundSituation>?       DioramaBackgroundSituations;
+        public SortedDictionary<int, MstDioramaCharacterSet>?              DioramaCharacterSets;
+        public SortedDictionary<int, MstDioramaCostumeResourceSet>?        DioramaCostumeResourceSets;
+        public SortedDictionary<int, MstDioramaFace>?                      DioramaFaces;
+        public SortedDictionary<int, MstDioramaPoseVariation>?             DioramaPoseVariations;
+        public List<MstDioramaSpawnPosition>?                              DioramaSpawnPositions;
+        public List<MstDioramaVoice>?                                      DioramaVoices;
+        public SortedDictionary<int, MstDiscussionOption>?                 DiscussionOptions;
         public SortedDictionary<int, MstDressOrderRecipe>?                 DressOrderRecipes;
         public SortedDictionary<int, MstDressUpRoomVoice>?                 DressUpRoomVoices;
         public SortedDictionary<int, MstEpisode>?                          Episodes;
         public SortedDictionary<int, MstEpisodeEventMissionBanner>?        EpisodeEventMissionBanners;
+        public SortedDictionary<int, MstEpisodeZeroStory>?                 EpisodeZeroStories;
         public SortedDictionary<int, MstEvent>?                            Events;
         public SortedDictionary<int, MstEventAlbum>?                       EventAlbums;
-        public SortedDictionary<int, MstEventIcon>?                        EventIcons;
         public SortedDictionary<int, MstEventItem>?                        EventItems;
         public SortedDictionary<int, MstEventRanking>?                     EventRankings;
+        public SortedDictionary<int, MstEventSong>?                        EventSongs;
         public SortedDictionary<int, MstEventStory>?                       EventStories;
         public List<MstExchangeProduct>?                                   ExchangeProducts;
         public List<MstExchangeProductFilter>?                             ExchangeProductFilters;
@@ -47,15 +61,20 @@ namespace ReversePrism
         public SortedDictionary<int, MstFavoriteSchedule>?                 FavoriteSchedules;
         public SortedDictionary<int, MstFirstProduceIdol>?                 FirstProduceIdols;
         public SortedDictionary<int, MstGalleryEtcCategory>?               GalleryEtcCategories;
+        public SortedDictionary<int, MstGallerySeasonMovie>?               GallerySeasonMovies;
         public SortedDictionary<string, MstGashaResource>?                 GashaResources;
         public SortedDictionary<int, MstGashaTicket>?                      GashaTickets;
+        public List<MstGiftEventCharacterProfile>?                         GiftEventCharacterProfiles;
         public List<MstGiftEventReward>?                                   GiftEventRewards;
-        public SortedDictionary<int, MstGiftEventTokenRelation>?           GiftEventTokenRelations;
+        public List<MstGiftEventTokenRelation>?                            GiftEventTokenRelations;
         public SortedDictionary<int, MstHairstyle>?                        Hairstyles;
+        public List<MstHairstyleDifferent>?                                HairstyleDifferents;
         public SortedDictionary<(int, int), MstHairstyleResource>?         HairstyleResources;
         public List<MstHelp>?                                              Helps;
         public List<MstHelpGroup>?                                         HelpGroups;
         public SortedDictionary<int, MstIdol>?                             Idols;
+        public List<MstIdolAcquisitionType>?                               IdolAcquisitionTypes;
+        public SortedDictionary<int, MstIdolCasualClothesStandingPosition>? IdolCasualClothesStandingPositions;
         public SortedDictionary<int, MstIdolSkill>?                        IdolSkills;
         public List<MstIdolSkillEffect>?                                   IdolSkillEffects;
         public SortedDictionary<int, MstIdolSkillLevelUpRecipe>?           IdolSkillLevelUpRecipes;
@@ -65,14 +84,16 @@ namespace ReversePrism
         public List<MstItemProvider>?                                      ItemProviders;
         public SortedDictionary<int, MstLetter>?                           Letters;
         public SortedDictionary<int, MstLetterGroup>?                      LetterGroups;
+        public SortedDictionary<int, MstLightcolorOverwrite>?              LightcolorOverwrites;
         public SortedDictionary<int, MstLiveCenterEffect>?                 LiveCenterEffects;
         public SortedDictionary<int, MstLiveCenterEffectDetail>?           LiveCenterEffectDetails;
         public SortedDictionary<(int, int), MstLiveComboRankReward>?       LiveComboRankRewards;
         public SortedDictionary<(int, int), MstLiveComboRankTarget>?       LiveComboRankTargets;
-        public List<MstLiveCutScene>?                                      LiveCutScenes;
+        public SortedDictionary<int, MstLiveCutScene>?                     LiveCutScenes;
         public List<MstLiveCutSceneCostume>?                               LiveCutSceneCostumes;
         public SortedDictionary<int, MstLiveEventBonus>?                   LiveEventBonuses;
         public SortedDictionary<(int, int), MstLiveScoreRankReward>?       LiveScoreRankRewards;
+        public SortedDictionary<int, MstLiveSkill>?                        LiveSkills;
         public SortedDictionary<int, MstLiveSkillDetail>?                  LiveSkillDetails;
         public SortedDictionary<int, MstLiveSkillEffectType>?              LiveSkillEffectTypes;
         public SortedDictionary<(int, int), MstLiveSkillLevel>?            LiveSkillLevels;
@@ -89,6 +110,7 @@ namespace ReversePrism
         public SortedDictionary<int, MstMainStoryChapter>?                 MainStoryChapters;
         public SortedDictionary<string, MstMcsIdolOrder>?                  McsIdolOrders;
         public SortedDictionary<int, MstMissionGroup>?                     MissionGroups;
+        public List<MstMissionRemind>?                                     MissionReminds;
         public SortedDictionary<string, MstNcsIdolOrder>?                  NcsIdolOrders;
         public SortedDictionary<int, MstNotebook>?                         Notebooks;
         public SortedDictionary<int, MstOutgameVoiceMotion>?               OutgameVoiceMotions;
@@ -97,6 +119,8 @@ namespace ReversePrism
         public SortedDictionary<int, MstPhoneCallText>?                    PhoneCallTexts;
         public SortedDictionary<int, MstPhoneGroup>?                       PhoneGroups;
         public SortedDictionary<int, MstPhoneUser>?                        PhoneUsers;
+        public SortedDictionary<int, MstPhotoStudioShopItemGroup>?         PhotoStudioShopItemGroups;
+        public SortedDictionary<int, MstPhotoStudioShopItemGroupBelonging>? PhotoStudioShopItemGroupBelongings;
         public SortedDictionary<int, MstPotentialSupportSkill>?            PotentialSupportSkills;
         public SortedDictionary<int, MstProduceActionEffect>?              ProduceActionEffects;
         public SortedDictionary<int, MstProduceCardContentGroup>?          ProduceCardContentGroups;
@@ -116,8 +140,17 @@ namespace ReversePrism
         public List<MstProduceUniqueCutScene>?                             ProduceUniqueCutScenes;
         public SortedDictionary<int, MstProductType>?                      ProductTypes;
         public SortedDictionary<int, MstRecoveryDrink>?                    RecoveryDrinks;
+        public SortedDictionary<int, MstRunwayBgm>?                        RunwayBgms;
+        public SortedDictionary<int, MstRunwayFilter>?                     RunwayFilters;
+        public SortedDictionary<int, MstRunwayFilterCategory>?             RunwayFilterCategories;
+        public SortedDictionary<int, MstRunwayMotion>?                     RunwayMotions;
+        public SortedDictionary<int, MstRunwayMotionCategory>?             RunwayMotionCategories;
+        public SortedDictionary<int, MstRunwayMotionCondition>?            RunwayMotionConditions;
+        public SortedDictionary<int, MstRunwayScene>?                      RunwayScenes;
+        public SortedDictionary<int, MstRunwayStage>?                      RunwayStages;
         public List<MstScheduleType>?                                      ScheduleTypes;
         public SortedDictionary<int, MstSeasonMission>?                    SeasonMissions;
+        public SortedDictionary<int, MstSelectionTicketProduct>?           SelectionTicketProducts;
         public SortedDictionary<int, MstShinyCompetition>?                 ShinyCompetitions;
         public List<MstShinyCompetitionIdol>?                              ShinyCompetitionIdols;
         public SortedDictionary<int, MstShinyCompetitionProduceBonus>?     ShinyCompetitionProduceBonuses;
@@ -127,12 +160,13 @@ namespace ReversePrism
         public SortedDictionary<int, MstSong>?                             Songs;
         public SortedDictionary<(int, int), MstSongDifficultyLevel>?       SongDifficultyLevels;
         public SortedDictionary<int, MstSongOverrideOnStageIdolCount>?     SongOverrideOnStageIdolCounts;
+        public SortedDictionary<int, MstSongOverwriteInfo>?                SongOverwriteInfos;
         public SortedDictionary<int, MstSongPartsCharacter>?               SongPartsCharacters;
         public SortedDictionary<int, MstSongPositionExample>?              SongPositionExamples;
         public List<MstSongSpecialStartVoice>?                             SongSpecialStartVoices;
         public SortedDictionary<int, MstSongType>?                         SongTypes;
-        public SortedDictionary<int, MstSpecialMission>?                   SpecialMissions;
         public SortedDictionary<int, MstStarGrowth>?                       StarGrowths;
+        public List<MstStoryReadCountReward>?                              StoryReadCountRewards;
         public SortedDictionary<int, MstStreamProgram>?                    StreamPrograms;
         public List<MstSubSeasonOpeningAdvOption>?                         SubSeasonOpeningAdvOptions;
         public SortedDictionary<int, MstSupportCharacter>?                 SupportCharacters;
@@ -142,14 +176,20 @@ namespace ReversePrism
         public List<MstSupportCharacterLimitBreakBonus>?                   SupportCharacterLimitBreakBonuses;
         public SortedDictionary<int, MstSupportCharacterLimitBreakRecipe>? SupportCharacterLimitBreakRecipes;
         public SortedDictionary<int, MstSupportEffect>?                    SupportEffects;
+        public List<MstTechnicalRankReward>?                               TechnicalRankRewards;
+        public SortedDictionary<int, MstTechnicalRankTarget>?              TechnicalRankTargets;
         public List<MstTips>?                                              Tipses;
         public SortedDictionary<int, MstTipsCategory>?                     TipsCategories;
+        public List<MstTitleBackground>?                                   TitleBackgrounds;
+        public SortedDictionary<int, MstTrainingMission>?                  TrainingMissions;
         public SortedDictionary<int, MstTrainingTicket>?                   TrainingTickets;
         public List<MstTutorial>?                                          Tutorials;
         public SortedDictionary<int, MstTwestaArticle>?                    TwestaArticles;
         public SortedDictionary<int, MstTwestaComment>?                    TwestaComments;
         public SortedDictionary<int, MstTwestaUser>?                       TwestaUsers;
         public SortedDictionary<int, MstUnit>?                             Units;
+        public SortedDictionary<int, MstVoiceProduct>?                     VoiceProducts;
+        public SortedDictionary<int, MstVoiceProductFirstPlayReward>?      VoiceProductFirstPlayRewards;
         public SortedDictionary<int, MstVoiceResource>?                    VoiceResources;
 
         private void Load(BinaryReader r)
@@ -157,6 +197,7 @@ namespace ReversePrism
             EntryCount  = r.ReadByte();
 
             Load(r, nameof(Accessories),                        out Accessories);
+            Load(r, nameof(AccessoryDifferents),                out AccessoryDifferents);
             Load(r, nameof(AccessoryResources),                 out AccessoryResources);
             Load(r, nameof(Achievements),                       out Achievements);
             Load(r, nameof(AdvInfos),                           out AdvInfos);
@@ -173,18 +214,31 @@ namespace ReversePrism
             Load(r, nameof(CharacterBirthdayAdvs),              out CharacterBirthdayAdvs);
             Load(r, nameof(CharacterInfos),                     out CharacterInfos);
             Load(r, nameof(Costumes),                           out Costumes);
+            Load(r, nameof(CostumeDifferents),                  out CostumeDifferents);
             Load(r, nameof(CostumeResources),                   out CostumeResources);
             Load(r, nameof(CostumeSets),                        out CostumeSets);
             Load(r, nameof(CostumeShopItemGroups),              out CostumeShopItemGroups);
+            Load(r, nameof(CostumeTags),                        out CostumeTags);
+            Load(r, nameof(CostumeTagCategories),               out CostumeTagCategories);
+            Load(r, nameof(DioramaBackgrounds),                 out DioramaBackgrounds);
+            Load(r, nameof(DioramaBackgroundSituations),        out DioramaBackgroundSituations);
+            Load(r, nameof(DioramaCharacterSets),               out DioramaCharacterSets);
+            Load(r, nameof(DioramaCostumeResourceSets),         out DioramaCostumeResourceSets);
+            Load(r, nameof(DioramaFaces),                       out DioramaFaces);
+            Load(r, nameof(DioramaPoseVariations),              out DioramaPoseVariations);
+            Load(r, nameof(DioramaSpawnPositions),              out DioramaSpawnPositions);
+            Load(r, nameof(DioramaVoices),                      out DioramaVoices);
+            Load(r, nameof(DiscussionOptions),                  out DiscussionOptions);
             Load(r, nameof(DressOrderRecipes),                  out DressOrderRecipes);
             Load(r, nameof(DressUpRoomVoices),                  out DressUpRoomVoices);
             Load(r, nameof(Episodes),                           out Episodes);
             Load(r, nameof(EpisodeEventMissionBanners),         out EpisodeEventMissionBanners);
+            Load(r, nameof(EpisodeZeroStories),                 out EpisodeZeroStories);
             Load(r, nameof(Events),                             out Events);
             Load(r, nameof(EventAlbums),                        out EventAlbums);
-            Load(r, nameof(EventIcons),                         out EventIcons);
             Load(r, nameof(EventItems),                         out EventItems);
             Load(r, nameof(EventRankings),                      out EventRankings);
+            Load(r, nameof(EventSongs),                         out EventSongs);
             Load(r, nameof(EventStories),                       out EventStories);
             Load(r, nameof(ExchangeProducts),                   out ExchangeProducts);
             Load(r, nameof(ExchangeProductFilters),             out ExchangeProductFilters);
@@ -195,15 +249,20 @@ namespace ReversePrism
             Load(r, nameof(FavoriteSchedules),                  out FavoriteSchedules);
             Load(r, nameof(FirstProduceIdols),                  out FirstProduceIdols);
             Load(r, nameof(GalleryEtcCategories),               out GalleryEtcCategories);
+            Load(r, nameof(GallerySeasonMovies),                out GallerySeasonMovies);
             Load(r, nameof(GashaResources),                     out GashaResources);
             Load(r, nameof(GashaTickets),                       out GashaTickets);
+            Load(r, nameof(GiftEventCharacterProfiles),         out GiftEventCharacterProfiles);
             Load(r, nameof(GiftEventRewards),                   out GiftEventRewards);
             Load(r, nameof(GiftEventTokenRelations),            out GiftEventTokenRelations);
             Load(r, nameof(Hairstyles),                         out Hairstyles);
+            Load(r, nameof(HairstyleDifferents),                out HairstyleDifferents);
             Load(r, nameof(HairstyleResources),                 out HairstyleResources);
             Load(r, nameof(Helps),                              out Helps);
             Load(r, nameof(HelpGroups),                         out HelpGroups);
             Load(r, nameof(Idols),                              out Idols);
+            Load(r, nameof(IdolAcquisitionTypes),               out IdolAcquisitionTypes);
+            Load(r, nameof(IdolCasualClothesStandingPositions), out IdolCasualClothesStandingPositions);
             Load(r, nameof(IdolSkills),                         out IdolSkills);
             Load(r, nameof(IdolSkillEffects),                   out IdolSkillEffects);
             Load(r, nameof(IdolSkillLevelUpRecipes),            out IdolSkillLevelUpRecipes);
@@ -213,6 +272,7 @@ namespace ReversePrism
             Load(r, nameof(ItemProviders),                      out ItemProviders);
             Load(r, nameof(Letters),                            out Letters);
             Load(r, nameof(LetterGroups),                       out LetterGroups);
+            Load(r, nameof(LightcolorOverwrites),               out LightcolorOverwrites);
             Load(r, nameof(LiveCenterEffects),                  out LiveCenterEffects);
             Load(r, nameof(LiveCenterEffectDetails),            out LiveCenterEffectDetails);
             Load(r, nameof(LiveComboRankRewards),               out LiveComboRankRewards);
@@ -221,6 +281,7 @@ namespace ReversePrism
             Load(r, nameof(LiveCutSceneCostumes),               out LiveCutSceneCostumes);
             Load(r, nameof(LiveEventBonuses),                   out LiveEventBonuses);
             Load(r, nameof(LiveScoreRankRewards),               out LiveScoreRankRewards);
+            Load(r, nameof(LiveSkills),                         out LiveSkills);
             Load(r, nameof(LiveSkillDetails),                   out LiveSkillDetails);
             Load(r, nameof(LiveSkillEffectTypes),               out LiveSkillEffectTypes);
             Load(r, nameof(LiveSkillLevels),                    out LiveSkillLevels);
@@ -237,6 +298,7 @@ namespace ReversePrism
             Load(r, nameof(MainStoryChapters),                  out MainStoryChapters);
             Load(r, nameof(McsIdolOrders),                      out McsIdolOrders);
             Load(r, nameof(MissionGroups),                      out MissionGroups);
+            Load(r, nameof(MissionReminds),                     out MissionReminds);
             Load(r, nameof(NcsIdolOrders),                      out NcsIdolOrders);
             Load(r, nameof(Notebooks),                          out Notebooks);
             Load(r, nameof(OutgameVoiceMotions),                out OutgameVoiceMotions);
@@ -245,6 +307,8 @@ namespace ReversePrism
             Load(r, nameof(PhoneCallTexts),                     out PhoneCallTexts);
             Load(r, nameof(PhoneGroups),                        out PhoneGroups);
             Load(r, nameof(PhoneUsers),                         out PhoneUsers);
+            Load(r, nameof(PhotoStudioShopItemGroups),          out PhotoStudioShopItemGroups);
+            Load(r, nameof(PhotoStudioShopItemGroupBelongings), out PhotoStudioShopItemGroupBelongings);
             Load(r, nameof(PotentialSupportSkills),             out PotentialSupportSkills);
             Load(r, nameof(ProduceActionEffects),               out ProduceActionEffects);
             Load(r, nameof(ProduceCardContentGroups),           out ProduceCardContentGroups);
@@ -264,8 +328,17 @@ namespace ReversePrism
             Load(r, nameof(ProduceUniqueCutScenes),             out ProduceUniqueCutScenes);
             Load(r, nameof(ProductTypes),                       out ProductTypes);
             Load(r, nameof(RecoveryDrinks),                     out RecoveryDrinks);
+            Load(r, nameof(RunwayBgms),                         out RunwayBgms);
+            Load(r, nameof(RunwayFilters),                      out RunwayFilters);
+            Load(r, nameof(RunwayFilterCategories),             out RunwayFilterCategories);
+            Load(r, nameof(RunwayMotions),                      out RunwayMotions);
+            Load(r, nameof(RunwayMotionCategories),             out RunwayMotionCategories);
+            Load(r, nameof(RunwayMotionConditions),             out RunwayMotionConditions);
+            Load(r, nameof(RunwayScenes),                       out RunwayScenes);
+            Load(r, nameof(RunwayStages),                       out RunwayStages);
             Load(r, nameof(ScheduleTypes),                      out ScheduleTypes);
             Load(r, nameof(SeasonMissions),                     out SeasonMissions);
+            Load(r, nameof(SelectionTicketProducts),            out SelectionTicketProducts);
             Load(r, nameof(ShinyCompetitions),                  out ShinyCompetitions);
             Load(r, nameof(ShinyCompetitionIdols),              out ShinyCompetitionIdols);
             Load(r, nameof(ShinyCompetitionProduceBonuses),     out ShinyCompetitionProduceBonuses);
@@ -275,12 +348,13 @@ namespace ReversePrism
             Load(r, nameof(Songs),                              out Songs);
             Load(r, nameof(SongDifficultyLevels),               out SongDifficultyLevels);
             Load(r, nameof(SongOverrideOnStageIdolCounts),      out SongOverrideOnStageIdolCounts);
+            Load(r, nameof(SongOverwriteInfos),                 out SongOverwriteInfos);
             Load(r, nameof(SongPartsCharacters),                out SongPartsCharacters);
             Load(r, nameof(SongPositionExamples),               out SongPositionExamples);
             Load(r, nameof(SongSpecialStartVoices),             out SongSpecialStartVoices);
             Load(r, nameof(SongTypes),                          out SongTypes);
-            Load(r, nameof(SpecialMissions),                    out SpecialMissions);
             Load(r, nameof(StarGrowths),                        out StarGrowths);
+            Load(r, nameof(StoryReadCountRewards),              out StoryReadCountRewards);
             Load(r, nameof(StreamPrograms),                     out StreamPrograms);
             Load(r, nameof(SubSeasonOpeningAdvOptions),         out SubSeasonOpeningAdvOptions);
             Load(r, nameof(SupportCharacters),                  out SupportCharacters);
@@ -289,18 +363,22 @@ namespace ReversePrism
             Load(r, nameof(SupportCharacterLevelRewards),       out SupportCharacterLevelRewards);
             Load(r, nameof(SupportCharacterLimitBreakBonuses),  out SupportCharacterLimitBreakBonuses);
             Load(r, nameof(SupportCharacterLimitBreakRecipes),  out SupportCharacterLimitBreakRecipes);
-            Load(r, nameof(SupportEffects),                     out SupportEffects);    // 1E94CE 4388 MstSupportEffect
-            Load(r, nameof(Tipses),                             out Tipses);            // 210F06 23 MstTips
-            Load(r, nameof(TipsCategories),                     out TipsCategories);    // 211035 4 MstTipsCategory
-            r.ReadInt32();  // Ç»Ç∫ïKóvÇ»ÇÃÇ©ÅH
-            Load(r, nameof(TrainingTickets),                    out TrainingTickets);   // 21108D 3 MstTrainingTicket
-            Load(r, nameof(Tutorials),                          out Tutorials);         // 2110B8 11 MstTutorial
-            Load(r, nameof(TwestaArticles),                     out TwestaArticles);    // 21111F 277 MstTwestaArticle
-            Load(r, nameof(TwestaComments),                     out TwestaComments);    // 211F34 416 MstTwestaComment
-            Load(r, nameof(TwestaUsers),                        out TwestaUsers);       // 212758 29 MstTwestaUser
-            Load(r, nameof(Units),                              out Units);             // 2127ED 10 MstUnit
-            Load(r, nameof(VoiceResources),                     out VoiceResources);    // 2128E1 7987 MstVoiceResource
-
+            Load(r, nameof(SupportEffects),                     out SupportEffects);
+            Load(r, nameof(TechnicalRankRewards),               out TechnicalRankRewards);
+            Load(r, nameof(TechnicalRankTargets),               out TechnicalRankTargets);
+            Load(r, nameof(Tipses),                             out Tipses);
+            Load(r, nameof(TipsCategories),                     out TipsCategories);
+            Load(r, nameof(TitleBackgrounds),                   out TitleBackgrounds);
+            Load(r, nameof(TrainingMissions),                   out TrainingMissions);
+            Load(r, nameof(TrainingTickets),                    out TrainingTickets);
+            Load(r, nameof(Tutorials),                          out Tutorials);
+            Load(r, nameof(TwestaArticles),                     out TwestaArticles);
+            Load(r, nameof(TwestaComments),                     out TwestaComments);
+            Load(r, nameof(TwestaUsers),                        out TwestaUsers);
+            Load(r, nameof(Units),                              out Units);
+            Load(r, nameof(VoiceProducts),                      out VoiceProducts);
+            Load(r, nameof(VoiceProductFirstPlayRewards),       out VoiceProductFirstPlayRewards);
+            Load(r, nameof(VoiceResources),                     out VoiceResources);
         }
     }
 }

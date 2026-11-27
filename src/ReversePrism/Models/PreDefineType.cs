@@ -21,4 +21,20 @@ namespace ReversePrism
     public enum LiveCutSceneConditionType : Int32
     {
     }
+
+    public enum ChainUserChainSpeedType : Int32
+    {
+    }
+
+    public enum ChainGroupTextColorType : Int32
+    {
+    }
+
+    public enum BirthdayVoiceType : Int32
+    {
+    }
+
+    public enum DioramaVoiceType : Int32
+    {
+    }
 }

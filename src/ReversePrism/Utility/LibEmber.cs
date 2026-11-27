@@ -14,7 +14,10 @@ namespace ReversePrism
 
         static LibEmber()
         {
-            LoadLibrary(IntPtr.Size == 8 ? @"x64\libember.dll" : @"x86\libember.dll");
+            var hModule = LoadLibrary(IntPtr.Size == 8 ? @"x64\libember.dll" : @"x86\libember.dll");
+
+            if(hModule == IntPtr.Zero)
+                LoadLibrary(@"libember.dll");
         }
 
         [DllImport("libember")] public extern static IntPtr mbedtlshelper_aes_create();

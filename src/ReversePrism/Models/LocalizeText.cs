@@ -111,7 +111,6 @@ namespace ReversePrism
             }
         }
 
-
         public static LocalizeText FromPackedFile(string file, long label, long encrypt)
         {
             var packfile= PackedFile.FromEncryptedFile(file, label, encrypt);

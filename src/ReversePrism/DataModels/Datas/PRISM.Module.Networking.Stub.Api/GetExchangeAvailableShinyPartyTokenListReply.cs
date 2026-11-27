@@ -15,7 +15,7 @@ namespace ReversePrism.DataModels
     // 018 ShinyPartyTokenList                      ModelClassListType RepeatedField`1<ShinyPartyTokenStatus> RepeatedField`1<ShinyPartyTokenStatus> List<ShinyPartyTokenStatus> Pointer
     public partial class GetExchangeAvailableShinyPartyTokenListReply : DataModel
     {
-        public List<ShinyPartyTokenStatus>?             ShinyPartyTokenList                     { get; set; }
+        public List<ShinyPartyTokenStatus>              ShinyPartyTokenList                     { get; set; } = [];
 
         public static GetExchangeAvailableShinyPartyTokenListReply? FromPointer(IntPtr p0)
         {

@@ -9,8 +9,10 @@ namespace ReversePrism
 {
     public class BodyParameterSet
     {
-        public List<BodyParameter>?     param                   { get; set; }
-        public Dictionary<string, BodyParameter?>? map          { get; set; }
+      //public List<BodyParameter>?     param                   { get; set; }
+        public List<MstCharacterInfo>?  param                   { get; set; }
+      //public Dictionary<string, BodyParameter?>? map          { get; set; }
+        public Dictionary<string, MstCharacterInfo?>? map       { get; set; }
 
         public static string GetRealName(CatalogASet catalog)
         {
@@ -24,17 +26,33 @@ namespace ReversePrism
             return real;
         }
 
+        public static BodyParameterSet FromMaster(IEnumerable<MstCharacterInfo> infos)
+        {
+            var value   = new BodyParameterSet()
+            {
+                param   = infos.ToList().ToList(),
+                map     = infos.ToDictionary(i => i.Id.ToString()),
+            };
+
+            return value;
+          //throw new NotImplementedException();
+        }
+
         public static BodyParameterSet FromFile(string file)
         {
+            throw new InvalidOperationException();
+            #if false
             var text    = File.ReadAllText(file);
             var value   = JsonSerializer.Deserialize<BodyParameterSet>(text);
 
             if(value == null || value.param == null)
                 throw new InvalidDataException();
 
-            value.map   = value.param.Where(i => i?.charaId != null).ToDictionary(i => i.charaId);
+            value.map   = value.param.Where(i => i?.Id != null).ToDictionary(i => i.Id);
+          //value.map   = value.param.Where(i => i?.charaId != null).ToDictionary(i => i.charaId);
 
             return value;
+            #endif
         }
     }
 

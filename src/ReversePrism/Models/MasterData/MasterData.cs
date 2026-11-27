@@ -42,9 +42,19 @@ namespace ReversePrism
         private void Load<T>(BinaryReader r, string name, out List<T> values) where T : MasterDataItem, new()
         {
             values  = MasterDataDeserializer.Deserialize<T>(r);
+            var a   = values.ToArray();
 
-            MasterDatas.Add(values);
-            MasterDataByName.Add(name, values);
+            MasterDatas.Add(a);
+            MasterDataByName.Add(name, a);
+        }
+
+        private void LoadEmpty(BinaryReader r)
+        {
+            var pos = r.BaseStream.Position;
+            var n1  = r.ReadInt32();
+            
+            if(n1 != 0)
+                throw new IOException($"Invalid empty table: count= {n1} @{pos:X8}");
         }
 
         public static string GetRealName(CatalogASet catalog)
@@ -85,7 +95,7 @@ namespace ReversePrism
         {
             var value   = new MasterData() { FileName= (s as FileStream)?.Name };
 
-            using(var r= new BinaryReader(s))
+            using(var r= new BinaryReader(s, Encoding.UTF8))
                 value.Load(r);
 
             return value;
@@ -94,6 +104,8 @@ namespace ReversePrism
 
     public static class MasterDataDeserializer
     {
+        public static Action<string>? DebugPrint;
+
         public delegate void FieldReader(BinaryReader r, object target);
         public delegate object? KeyReader(BinaryReader r);
 
@@ -105,7 +117,8 @@ namespace ReversePrism
             var fields      = GetFieldReaders(typeof(V));
             var count       = r.ReadInt32();
 
-            System.Diagnostics.Debug.Print($"{position:X} {count} {typeof(V).Name}");
+          //System.Diagnostics.Debug.Print($"{position:X} {count} {typeof(V).Name}");
+            DebugPrint?.Invoke($"{position:X} {count} {typeof(V).Name}");
 
           //var values      = new Dictionary<K, V>();
             var values      = new SortedDictionary<K, V>();
@@ -115,7 +128,6 @@ namespace ReversePrism
                             : typeof(K) == typeof((int, int)) ? new Func<object, object>(v => { return (object)((int)fdesc[0].GetValue(v), (int)fdesc[1].GetValue(v)); })
                             : typeof(K) == typeof(string)     ? new Func<object, object>(v => { return (object)(string)fdesc[0].GetValue(v); })
                             : throw new NotSupportedException();
-
 
             for(int i= 0; i < count; ++i)
             {
@@ -143,7 +155,8 @@ namespace ReversePrism
             var fields      = GetFieldReaders(typeof(T));
             var count       = r.ReadInt32();
 
-            System.Diagnostics.Debug.Print($"{position:X} {count} {typeof(T).Name}");
+          //System.Diagnostics.Debug.Print($"{position:X} {count} {typeof(T).Name}");
+            DebugPrint?.Invoke($"{position:X} {count} {typeof(T).Name}");
 
           //var values      = new T[count];
             var values      = new List<T>(count);
@@ -208,8 +221,10 @@ namespace ReversePrism
                 if(type == typeof(ulong))    return (r, target) => fi.SetValue(target, Enumerable.Range(0, r.ReadInt32()).Select(i => r.ReadUInt64())   .ToArray());
                 if(type == typeof(float))    return (r, target) => fi.SetValue(target, Enumerable.Range(0, r.ReadInt32()).Select(i => r.ReadSingle())   .ToArray());
                 if(type == typeof(double))   return (r, target) => fi.SetValue(target, Enumerable.Range(0, r.ReadInt32()).Select(i => r.ReadDouble())   .ToArray());
+                if(type == typeof(char))     return (r, target) => fi.SetValue(target, Enumerable.Range(0, r.ReadInt32()).Select(i => r.ReadChar())    .ToArray());
                 if(type == typeof(string))   return (r, target) => fi.SetValue(target, Enumerable.Range(0, r.ReadInt32()).Select(i => ReadString(r))    .ToArray());
                 if(type == typeof(DateTime)) return (r, target) => fi.SetValue(target, Enumerable.Range(0, r.ReadInt32()).Select(i => ReadDateTime(r))  .ToArray());
+              //if(type == typeof(char[]))   return (r, target) => fi.SetValue(target, Enumerable.Range(0, r.ReadInt32()).Select(i => ReadChars(r))     .ToArray());
             } else
             {
                 if(type == typeof(bool))     return (r, target) => fi.SetValue(target, r.ReadByte  () != 0);
@@ -222,6 +237,7 @@ namespace ReversePrism
                 if(type == typeof(ulong))    return (r, target) => fi.SetValue(target, r.ReadUInt64());
                 if(type == typeof(float))    return (r, target) => fi.SetValue(target, r.ReadSingle());
                 if(type == typeof(double))   return (r, target) => fi.SetValue(target, r.ReadDouble());
+                if(type == typeof(char))     return (r, target) => fi.SetValue(target, r.ReadChar  ());
                 if(type == typeof(string))   return (r, target) => fi.SetValue(target, ReadString(r));
                 if(type == typeof(DateTime)) return (r, target) => fi.SetValue(target, ReadDateTime(r));
             }
@@ -234,6 +250,16 @@ namespace ReversePrism
 
         private static string? ReadString(BinaryReader r)
         {
+            #if false
+            var len     = r.ReadInt32();
+
+            if(len == 0)
+                return null;
+
+            var value   = new string(r.ReadChars(len));
+
+            return value;
+            #else
             var size    = r.ReadInt32();
 
             if(size == 0)
@@ -245,6 +271,33 @@ namespace ReversePrism
             System.Diagnostics.Debug.Assert(value.Length == chars);
 
             return value;
+            #endif
+        }
+
+        private static char[]? ReadChars(BinaryReader r)
+        {
+            #if true
+            var len     = r.ReadInt32();
+
+            if(len == 0)
+                return null;
+
+            var value   = r.ReadChars(len);
+
+            return value;
+            #else
+            var size    = r.ReadInt32();
+
+            if(size == 0)
+                return null;
+
+            var chars   = r.ReadInt32();
+            var value   = Encoding.UTF8.GetString(r.ReadBytes(~size));
+
+            System.Diagnostics.Debug.Assert(value.Length == chars);
+
+            return value;
+            #endif
         }
     }
 
