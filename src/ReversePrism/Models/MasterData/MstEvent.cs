@@ -8,6 +8,8 @@ namespace ReversePrism
         public int                              EventType;
         public int                              EventNumber;
         public bool                             HasStory;
+        public bool                             IsAnotherStory;
+        public int                              OriginalEventId;
         public int                              MstUnitId;
         public DateTime                         BeginDate;
         public DateTime                         EndDate;

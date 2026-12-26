@@ -11,5 +11,6 @@ namespace ReversePrism
         public int                              CategoryId;
         public bool                             IsPostprocessing;
         public bool                             IsDefault;
+        public DateTime                         ReleaseDate;
     }
 }

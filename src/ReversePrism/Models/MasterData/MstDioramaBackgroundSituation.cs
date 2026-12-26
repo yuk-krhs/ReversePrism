@@ -13,5 +13,6 @@ namespace ReversePrism
         public string?                          AmbiCueName;
         public float                            AmbiVolume;
         public int                              Order;
+        public int                              MoveRangeGroupId;
     }
 }
